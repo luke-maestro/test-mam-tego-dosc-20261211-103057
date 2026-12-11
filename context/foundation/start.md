@@ -151,3 +151,9 @@ Pytania podważające i odpowiedzi człowieka:
 - prywatny podgląd na komputerze Factory już działa, więc nie ma nic do przygotowania
 
 Gotowa wiadomość po posiedzeniu dostępów: `zrób S-01`
+
+## Pytania do właściciela
+
+- zbędne pytania: 0
+- niepełne pytania: 2
+- decyzje z upoważnienia: 0
