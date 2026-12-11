@@ -2,6 +2,9 @@
 
 ## Zgody
 
+- czas: 2026-12-11 10:32 · kto: człowiek · zgoda: github · czego dotyczy: repo https://github.com/luke-maestro/test-mam-tego-dosc-20261211-103057.git (origin folderu) na GitHubie i wysłanie kodu na końcu startu · odpowiedź: „„Akceptuję i buduj””
+- czas: 2026-12-11 10:32 · kto: człowiek · zgoda: zabezpieczenia · czego dotyczy: domyślne zabezpieczenia projektu (hooki w .claude/settings.json) · odpowiedź: „„Akceptuję i buduj””
+
 ## Opis właściciela
 
 > „Chcę prostą aplikację do zapisywania moich biegów.”
@@ -54,6 +57,8 @@ Pytania podważające i odpowiedzi człowieka:
 
 ## Pytania do człowieka
 
+- rodzaj: zakres · krok: akceptacja · pytanie: akceptacja opisu „Co zbuduję”: Przepisałam opis Maestro na opis „Co zbuduję” dla Dziennika biegów. Nic jeszcze nie jest zapisane ani zbudowane. Co zmieniła Factory: - Problem: dodałam trzeci wiersz tabeli. Strava chce zegarka i konta, a Ty chcesz „Bez kont i bez logowania.”, więc kont i logowania nie zbuduję. - Granice: było „Biegi są tylko biegaczki; nikt inny ich nie ogląda”, jest to samo i dodatkowo, że biegi zostają w przeglądarce Twojego telefonu i że aplikacja nic nie kosztuje. - Istniejące dane: dodała Factory. Dotychczasowe biegi zostają w notatkach telefonu. Aplikacja ich nie przenosi, wpisujesz nowe biegi od pierwszego dnia. - Czy warto to budować: dodała Factory. Biegasz cztery razy w tygodniu, arkusz jest na telefonie za mały, a Strava chce zegarka i konta, więc warto. Wykonalność niska: to zwykła strona, a tempo i suma tygodnia to dzielenie i dodawanie. - Ograniczenia: dodała Factory. Biegi zapisują się w przeglądarce Twojego telefonu. Gdy wyczyścisz dane przeglądarki albo przesiądziesz się na inny telefon, ich nie będzie, bo bez konta nie mają innego miejsca. - W czym zbuduję i co zainstaluję: dodała Factory. Zwykła strona (HTML, CSS, JavaScript) bez serwera i bez bazy, z ciemnym tłem i dużymi liczbami jak w Stravie. Do testów Node.js 22 i Playwright z przeglądarką Chromium, bez administratora. Testy sprawdzają widok na komputerze i na telefonie. - Potrzebne zgody: dodała Factory (niżej). Rozstrzygnęła sama: technologię (zwykła strona bez serwera), sposób zapisu biegów (pamięć przeglądarki telefonu) i narzędzia testów. Nie zbuduję: - Konta i logowania, bo „Bez kont i bez logowania.” Zgody: - Repo na GitHubie, które już jest przypięte do tego folderu: https://github.com/luke-maestro/test-mam-tego-dosc-20261211-103057. Jest publiczne, więc kod aplikacji będzie widoczny dla każdego. Biegi zostają w Twoim telefonie i do repo nie trafiają. Na końcu startu wyślę tam kod. Jeśli wolisz prywatne repo, napisz to w odpowiedzi. - Domyślne zabezpieczenia projektu: blokada zmian w plikach chronionych (np. .env), zapisu sekretów i zmiany zablokowanego testu. - Prywatny podgląd do oglądania aplikacji w trakcie budowy już działa na tym komputerze, więc nie trzeba go zakładać. Gotowe odpowiedzi do pytania akceptacji: - „Akceptuję i buduj” (klucz buduj) - „Akceptuję, zbuduj później” (klucz pozniej) sha256: c7cc51dab589e0cb5c755533c204e9f83582a56c8f09c16da29003722172455e (odpowiedź człowieka: „„Akceptuję i buduj””) · rekomendacja: akceptacja · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 20 pytaj mnie (jak wiersz 3)
+
 ## Decyzje bez podstawy
 
 ## Wymagania komputera
@@ -65,6 +70,8 @@ Pytania podważające i odpowiedzi człowieka:
 ## Do decyzji na posiedzeniu
 
 ## Akceptacja
+
+- czas: 2026-12-11 10:32 · kto: człowiek · akceptacja: opis „Co zbuduję” · sha256: c7cc51dab589e0cb5c755533c204e9f83582a56c8f09c16da29003722172455e · odpowiedź: „„Akceptuję i buduj””
 
 ## Zatrzymania autopilota
 
