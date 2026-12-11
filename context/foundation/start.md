@@ -67,6 +67,7 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: zakres · krok: infrastruktura · pytanie: czy aplikacja ma polecenia, które wdrażają ją albo wystawiają ją na komputerze Factory · rekomendacja: nie, wdrożenie robi hosting z GitHub Actions, a lokalnie działa tylko serwer plików do testów · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: szkielet · pytanie: jak testy otwierają stronę, skoro aplikacja nie słucha na porcie, a technologia wspominała mały serwer plików do testów · rekomendacja: testy otwierają `public/index.html` wprost z pliku, bez serwera i bez portu, a polecenie uruchomienia lokalnego otwiera tę samą stronę w przeglądarce; szkielet to zaakceptowana strona prototypu bez zmian (ta sama suma), z Playwright 1.65.0 w Chromium w dwóch rozdzielczościach · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: szkielet · pytanie: jak polecenie sprawdzające zachowuje się w świeżym klonie i co z testami z usługami lokalnymi, których aplikacja nie ma · rekomendacja: polecenie sprawdzające samo instaluje zależności z pliku blokady, sprawdza stronę, uruchamia testy w przeglądarce i skanuje historię gita; osobne polecenie na testy z usługami istnieje i dziś nic nie uruchamia (kawałki roadmapy dopiszą testy), a sekcja usług jest pusta · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: roadmapa · pytanie: jakie pozycje ma roadmapa i co z wpisem D-001 (opis nie ma części „Pierwsza wersja i następne kawałki”; szkielet już stoi; wdrożenie robi pierwsze „Wdrażamy”) · rekomendacja: jedna pozycja, pierwsza wersja z opisu (wpis biegu, tempo, suma tygodnia, zapis w przeglądarce), bez fundamentów i bez pozycji wdrożenia; D-001 zostaje w rejestrze ograniczeń bez zmian, bo dotyczy zakładania konta hostingu przy „Wdrażamy”, a nie budowy · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -112,5 +113,8 @@ Pytania podważające i odpowiedzi człowieka:
 | technologia | 4580c6cf-b32e-4dc1-ac92-61d1e3464e4f | 2026-12-11T10:34:41+00:00 | 65 | claude-sonnet-5-5 | 13 | 8626 | 428303 | 78314 | 88387 | 0.4424 | 64 | 2 | 0 | 0 | 0 | 37662 | 16 | 0 | high |
 | infrastruktura | 4e7b970b-94f3-49de-9fbd-5092a654b85b | 2026-12-11T10:36:00+00:00 | 298 | claude-sonnet-5-5 | 71814 | 64746 | 1940974 | 328663 | 120173 | 0.9388 | 353 | 48 | 0 | 0 | 0 | 30417 | 35 | 3 | high |
 | szkielet | bb62ea36-aa22-4681-a332-733cec3f3dbb | 2026-12-11T10:41:05+00:00 | 187 | claude-sonnet-5-5 | 43 | 22977 | 1943510 | 101159 | 111232 | 0.8288 | 169 | 21 | 0 | 0 | 0 | 32122 | 36 | 0 | high |
+| roadmapa | 1d04798b-c892-49f8-9648-03c7da756d44 | 2026-12-11T10:44:20+00:00 | 43 | claude-sonnet-5-5 | 13 | 5946 | 331106 | 53692 | 63765 | 0.3074 | 41 | 1 | 0 | 0 | 0 | 33593 | 16 | 0 | high |
 
 ## Pierwszy kawałek
+
+- wpis-biegu-z-tempem-i-suma-tygodnia
