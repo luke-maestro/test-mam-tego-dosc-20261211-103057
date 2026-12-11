@@ -61,6 +61,10 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: zakres · krok: prototyp · pytanie: akceptacja prototypu context/foundation/prototyp/: pytanie z linkiem https://claude.ai/artifact/7d2c4e91-3b6a-4f08-9c1e-5a8b2f6d0e47 (wersja 1, prototyp.html sha256: e504c6b2dbf32a5a117a755f41e80a833a88896bfbbbf50551a264d140b1e763); gotowe odpowiedzi: „opublikuj”, „popraw”, „zostaw” (odpowiedź człowieka: „opublikuj”) · rekomendacja: opublikuj · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 20 pytaj mnie (jak wiersz 3)
 - rodzaj: zakres · krok: prd · pytanie: czym jest produkt i jaka skala w PRD (opis tego nie nazywa wprost) oraz które wymagania z prototypu są konieczne · rekomendacja: strona w przeglądarce, jedna użytkowniczka (kilka biegów w tygodniu), wszystkie wymagania z opisu i zaakceptowanego prototypu jako konieczne · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: technologia · pytanie: w czym zbudować aplikację i jak zapisywać biegi (opis nazywa zwykłą stronę bez serwera, ale nie nazywa sposobu zapisu ani hostingu) · rekomendacja: strona z zaakceptowanego prototypu (HTML, CSS i JavaScript bez budowania i bez biblioteki ekranów), biegi w pamięci przeglądarki telefonu, testy Playwright 1.65.0 w Chromium w dwóch rozdzielczościach, Node.js 22 do testów logiki; hosting wybiera krok infrastruktura · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: infrastruktura · pytanie: kto otwiera aplikację i jej podglądy (opis mówi: jedna biegaczka na swoim telefonie, bez kont, a prywatny adres serwera Factory nie otworzy się na jej telefonie spoza sieci prywatnej) · rekomendacja: publiczny adres otwierany na telefonie bez logowania, podgląd gałęzi do sprawdzania zmian przed publikacją · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: infrastruktura · pytanie: gdzie uruchomić aplikację · rekomendacja: Cloudflare Workers ze statycznymi plikami (darmowy plan, podgląd każdej wersji, wdrożenie z GitHub Actions); podpowiedź „cloudflare-pages” z technologii zastąpiona, bo dokumentacja Cloudflare kieruje nowe strony do Workers · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: infrastruktura · pytanie: czy chronić podgląd gałęzi logowaniem i produkcję (nie wszystkie fakty o darmowym planie ochrony dało się sprawdzić w dokumentacji) · rekomendacja: włączyć logowanie na podglądach tylko, gdy jest za darmo i bez karty; produkcja bez logowania z woli właściciela; sprawa zapisana w rejestrze ograniczeń jako D-001 z terminem przed produkcją · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: infrastruktura · pytanie: czy aplikacja ma polecenia, które wdrażają ją albo wystawiają ją na komputerze Factory · rekomendacja: nie, wdrożenie robi hosting z GitHub Actions, a lokalnie działa tylko serwer plików do testów · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -87,7 +91,10 @@ Pytania podważające i odpowiedzi człowieka:
 
 ## Do decyzji na posiedzeniu
 
-- brak
+- Konto hostingu potrzebne dopiero przy publikacji (informacja na listę końcową)
+  - Opis: Dziennik biegów będzie działał pod publicznym adresem, który otworzysz na telefonie, i każda zmiana dostanie osobny adres do obejrzenia przed publikacją. Do zbudowania szkieletu i testów nie potrzeba żadnego konta. Konto (darmowe, bez karty, o ile hosting jej nie zażąda) będzie potrzebne dopiero przy pierwszym „Wdrażamy”. Adres podglądu jest na początku dostępny dla każdego, kto go zna, ale nie zawiera Twoich biegów, bo zostają w przeglądarce Twojego telefonu.
+  - Rekomendacja: założyć konto hostingu dopiero przy „Wdrażamy”, a ochronę podglądu logowaniem włączyć tylko, jeśli jest za darmo.
+  - Pytanie: czy zakładasz darmowe konto hostingu przy pierwszym „Wdrażamy”? Gotowa odpowiedź: „Tak, założę darmowe konto przy Wdrażamy.”
 
 ## Akceptacja
 
@@ -101,5 +108,6 @@ Pytania podważające i odpowiedzi człowieka:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | prd | fb8bb2ef-0ef0-4422-8f63-f00688704664 | 2026-12-11T10:33:27+00:00 | 66 | claude-sonnet-5-5 | 8 | 9598 | 113739 | 52735 | 52737 | 0.3183 | 66 | 0 | 0 | 0 | 0 | 29264 | 10 | 0 | high |
 | technologia | 4580c6cf-b32e-4dc1-ac92-61d1e3464e4f | 2026-12-11T10:34:41+00:00 | 65 | claude-sonnet-5-5 | 13 | 8626 | 428303 | 78314 | 88387 | 0.4424 | 64 | 2 | 0 | 0 | 0 | 37662 | 16 | 0 | high |
+| infrastruktura | 4e7b970b-94f3-49de-9fbd-5092a654b85b | 2026-12-11T10:36:00+00:00 | 298 | claude-sonnet-5-5 | 71814 | 64746 | 1940974 | 328663 | 120173 | 0.9388 | 353 | 48 | 0 | 0 | 0 | 30417 | 35 | 3 | high |
 
 ## Pierwszy kawałek
