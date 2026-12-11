@@ -1,0 +1,20 @@
+{
+  "name": "dziennik-biegow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dziennik biegów: jedna strona HTML, CSS i JavaScript, bez serwera i bez kont.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/uruchom.mjs",
+    "lint": "node scripts/sprawdz-strone.mjs",
+    "test": "playwright test",
+    "test:uslugi": "node scripts/testy-uslug.mjs",
+    "verify": "npm ci --no-audit --no-fund && npm run lint && npm test && gitleaks git --redact --no-banner ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0"
+  }
+}

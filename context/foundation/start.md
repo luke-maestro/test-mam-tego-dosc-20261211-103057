@@ -65,6 +65,8 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: zakres · krok: infrastruktura · pytanie: gdzie uruchomić aplikację · rekomendacja: Cloudflare Workers ze statycznymi plikami (darmowy plan, podgląd każdej wersji, wdrożenie z GitHub Actions); podpowiedź „cloudflare-pages” z technologii zastąpiona, bo dokumentacja Cloudflare kieruje nowe strony do Workers · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: infrastruktura · pytanie: czy chronić podgląd gałęzi logowaniem i produkcję (nie wszystkie fakty o darmowym planie ochrony dało się sprawdzić w dokumentacji) · rekomendacja: włączyć logowanie na podglądach tylko, gdy jest za darmo i bez karty; produkcja bez logowania z woli właściciela; sprawa zapisana w rejestrze ograniczeń jako D-001 z terminem przed produkcją · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: infrastruktura · pytanie: czy aplikacja ma polecenia, które wdrażają ją albo wystawiają ją na komputerze Factory · rekomendacja: nie, wdrożenie robi hosting z GitHub Actions, a lokalnie działa tylko serwer plików do testów · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: szkielet · pytanie: jak testy otwierają stronę, skoro aplikacja nie słucha na porcie, a technologia wspominała mały serwer plików do testów · rekomendacja: testy otwierają `public/index.html` wprost z pliku, bez serwera i bez portu, a polecenie uruchomienia lokalnego otwiera tę samą stronę w przeglądarce; szkielet to zaakceptowana strona prototypu bez zmian (ta sama suma), z Playwright 1.65.0 w Chromium w dwóch rozdzielczościach · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: szkielet · pytanie: jak polecenie sprawdzające zachowuje się w świeżym klonie i co z testami z usługami lokalnymi, których aplikacja nie ma · rekomendacja: polecenie sprawdzające samo instaluje zależności z pliku blokady, sprawdza stronę, uruchamia testy w przeglądarce i skanuje historię gita; osobne polecenie na testy z usługami istnieje i dziś nic nie uruchamia (kawałki roadmapy dopiszą testy), a sekcja usług jest pusta · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -109,5 +111,6 @@ Pytania podważające i odpowiedzi człowieka:
 | prd | fb8bb2ef-0ef0-4422-8f63-f00688704664 | 2026-12-11T10:33:27+00:00 | 66 | claude-sonnet-5-5 | 8 | 9598 | 113739 | 52735 | 52737 | 0.3183 | 66 | 0 | 0 | 0 | 0 | 29264 | 10 | 0 | high |
 | technologia | 4580c6cf-b32e-4dc1-ac92-61d1e3464e4f | 2026-12-11T10:34:41+00:00 | 65 | claude-sonnet-5-5 | 13 | 8626 | 428303 | 78314 | 88387 | 0.4424 | 64 | 2 | 0 | 0 | 0 | 37662 | 16 | 0 | high |
 | infrastruktura | 4e7b970b-94f3-49de-9fbd-5092a654b85b | 2026-12-11T10:36:00+00:00 | 298 | claude-sonnet-5-5 | 71814 | 64746 | 1940974 | 328663 | 120173 | 0.9388 | 353 | 48 | 0 | 0 | 0 | 30417 | 35 | 3 | high |
+| szkielet | bb62ea36-aa22-4681-a332-733cec3f3dbb | 2026-12-11T10:41:05+00:00 | 187 | claude-sonnet-5-5 | 43 | 22977 | 1943510 | 101159 | 111232 | 0.8288 | 169 | 21 | 0 | 0 | 0 | 32122 | 36 | 0 | high |
 
 ## Pierwszy kawałek
