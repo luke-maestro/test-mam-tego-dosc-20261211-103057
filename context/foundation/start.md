@@ -60,16 +60,34 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: zakres · krok: akceptacja · pytanie: akceptacja opisu „Co zbuduję”: Przepisałam opis Maestro na opis „Co zbuduję” dla Dziennika biegów. Nic jeszcze nie jest zapisane ani zbudowane. Co zmieniła Factory: - Problem: dodałam trzeci wiersz tabeli. Strava chce zegarka i konta, a Ty chcesz „Bez kont i bez logowania.”, więc kont i logowania nie zbuduję. - Granice: było „Biegi są tylko biegaczki; nikt inny ich nie ogląda”, jest to samo i dodatkowo, że biegi zostają w przeglądarce Twojego telefonu i że aplikacja nic nie kosztuje. - Istniejące dane: dodała Factory. Dotychczasowe biegi zostają w notatkach telefonu. Aplikacja ich nie przenosi, wpisujesz nowe biegi od pierwszego dnia. - Czy warto to budować: dodała Factory. Biegasz cztery razy w tygodniu, arkusz jest na telefonie za mały, a Strava chce zegarka i konta, więc warto. Wykonalność niska: to zwykła strona, a tempo i suma tygodnia to dzielenie i dodawanie. - Ograniczenia: dodała Factory. Biegi zapisują się w przeglądarce Twojego telefonu. Gdy wyczyścisz dane przeglądarki albo przesiądziesz się na inny telefon, ich nie będzie, bo bez konta nie mają innego miejsca. - W czym zbuduję i co zainstaluję: dodała Factory. Zwykła strona (HTML, CSS, JavaScript) bez serwera i bez bazy, z ciemnym tłem i dużymi liczbami jak w Stravie. Do testów Node.js 22 i Playwright z przeglądarką Chromium, bez administratora. Testy sprawdzają widok na komputerze i na telefonie. - Potrzebne zgody: dodała Factory (niżej). Rozstrzygnęła sama: technologię (zwykła strona bez serwera), sposób zapisu biegów (pamięć przeglądarki telefonu) i narzędzia testów. Nie zbuduję: - Konta i logowania, bo „Bez kont i bez logowania.” Zgody: - Repo na GitHubie, które już jest przypięte do tego folderu: https://github.com/luke-maestro/test-mam-tego-dosc-20261211-103057. Jest publiczne, więc kod aplikacji będzie widoczny dla każdego. Biegi zostają w Twoim telefonie i do repo nie trafiają. Na końcu startu wyślę tam kod. Jeśli wolisz prywatne repo, napisz to w odpowiedzi. - Domyślne zabezpieczenia projektu: blokada zmian w plikach chronionych (np. .env), zapisu sekretów i zmiany zablokowanego testu. - Prywatny podgląd do oglądania aplikacji w trakcie budowy już działa na tym komputerze, więc nie trzeba go zakładać. Gotowe odpowiedzi do pytania akceptacji: - „Akceptuję i buduj” (klucz buduj) - „Akceptuję, zbuduj później” (klucz pozniej) sha256: c7cc51dab589e0cb5c755533c204e9f83582a56c8f09c16da29003722172455e (odpowiedź człowieka: „„Akceptuję i buduj””) · rekomendacja: akceptacja · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 20 pytaj mnie (jak wiersz 3)
 - rodzaj: zakres · krok: prototyp · pytanie: akceptacja prototypu context/foundation/prototyp/: pytanie z linkiem https://claude.ai/artifact/7d2c4e91-3b6a-4f08-9c1e-5a8b2f6d0e47 (wersja 1, prototyp.html sha256: e504c6b2dbf32a5a117a755f41e80a833a88896bfbbbf50551a264d140b1e763); gotowe odpowiedzi: „opublikuj”, „popraw”, „zostaw” (odpowiedź człowieka: „opublikuj”) · rekomendacja: opublikuj · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 20 pytaj mnie (jak wiersz 3)
 - rodzaj: zakres · krok: prd · pytanie: czym jest produkt i jaka skala w PRD (opis tego nie nazywa wprost) oraz które wymagania z prototypu są konieczne · rekomendacja: strona w przeglądarce, jedna użytkowniczka (kilka biegów w tygodniu), wszystkie wymagania z opisu i zaakceptowanego prototypu jako konieczne · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: technologia · krok: technologia · pytanie: w czym zbudować aplikację i jak zapisywać biegi (opis nazywa zwykłą stronę bez serwera, ale nie nazywa sposobu zapisu ani hostingu) · rekomendacja: strona z zaakceptowanego prototypu (HTML, CSS i JavaScript bez budowania i bez biblioteki ekranów), biegi w pamięci przeglądarki telefonu, testy Playwright 1.65.0 w Chromium w dwóch rozdzielczościach, Node.js 22 do testów logiki; hosting wybiera krok infrastruktura · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
 ## Wymagania komputera
+
+- git · sprawdzone: `git --version` (2.43.0) · wynik: spełnione
+- python3 · sprawdzone: `python3 --version` (3.12.3) · wynik: spełnione
+- gitleaks · sprawdzone: `gitleaks version` (8.30.1) · wynik: spełnione
+- mise (instaluje narzędzia języka bez roota) · sprawdzone: `mise --version` (2026.11.4) · wynik: spełnione
+- Node.js 22 z npm (program języka projektu, zapisany w mise.toml jako node = "22.24.0") · sprawdzone: `mise registry node` (core:node, bez roota), `mise latest node@22` (22.24.0), `mise ls --installed node` (są 24.24.0 i 26.15.0, brak 22) · wynik: do instalacji po akceptacji
+- Playwright 1.65.0 z Chromium w kontenerze projektu (factory-projekt:v1.65.0-1) · sprawdzone: `ls /ms-playwright` (chromium-1254, chromium_headless_shell-1254) i `PLAYWRIGHT_BROWSERS_PATH=/ms-playwright`; pakiet @playwright/test 1.65.0 dochodzi z npm po akceptacji · wynik: spełnione
+- port 4173 wolny (serwer plików statycznych tylko na czas testów) · sprawdzone: `/proc/net/tcp` (żaden port nie nasłuchuje) · wynik: spełnione
+- usługi, które muszą działać: żadne (bez bazy, serwera i kont) · sprawdzone: opis tech-stack.md · wynik: spełnione
+- pamięć (co najmniej 2 GB wolnych dla Chromium) · sprawdzone: `free -m` (7935 MB razem, 5528 MB dostępne) · wynik: spełnione
+- dysk (co najmniej 2 GB wolnych) · sprawdzone: `df -h` (65 GB wolnych) · wynik: spełnione
+
+## Ścieżki na żywo
+
+- brak
 
 ## Sprawdzalność scenariusza
 
 ## Sprawdzenia przed posiedzeniem
 
 ## Do decyzji na posiedzeniu
+
+- brak
 
 ## Akceptacja
 
@@ -82,5 +100,6 @@ Pytania podważające i odpowiedzi człowieka:
 | Krok | Sesja | Początek | Czas (s) | Model | Wejście | Wyjście | Odczyt cache | Zapis cache | Największy kontekst | Koszt USD | Czas modelu (s) | Czas narzędzi (s) | Testy | Pełne testy | Czas testów (s) | Pierwszy kontekst | Obroty | Pomocnicy | Poziom |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | prd | fb8bb2ef-0ef0-4422-8f63-f00688704664 | 2026-12-11T10:33:27+00:00 | 66 | claude-sonnet-5-5 | 8 | 9598 | 113739 | 52735 | 52737 | 0.3183 | 66 | 0 | 0 | 0 | 0 | 29264 | 10 | 0 | high |
+| technologia | 4580c6cf-b32e-4dc1-ac92-61d1e3464e4f | 2026-12-11T10:34:41+00:00 | 65 | claude-sonnet-5-5 | 13 | 8626 | 428303 | 78314 | 88387 | 0.4424 | 64 | 2 | 0 | 0 | 0 | 37662 | 16 | 0 | high |
 
 ## Pierwszy kawałek
