@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dziennik biegów – prototyp</title>
+<style>
+  :root { --tlo:#121212; --karta:#1e1e1e; --tekst:#f2f2f2; --przyciemniony:#9a9a9a; --akcent:#fc4c02; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--tlo); color:var(--tekst); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:520px; margin:0 auto; padding:16px; }
+  h1 { font-size:20px; margin:8px 0 16px; letter-spacing:.5px; }
+  .uwaga { background:#2a2a2a; color:var(--przyciemniony); font-size:12px; padding:8px 12px; border-radius:8px; margin-bottom:16px; }
+  .tydzien { background:var(--karta); border-radius:14px; padding:20px; margin-bottom:16px; }
+  .etykieta { font-size:13px; color:var(--przyciemniony); text-transform:uppercase; letter-spacing:1px; }
+  .duza { font-size:64px; font-weight:800; line-height:1.1; }
+  .duza small { font-size:24px; font-weight:600; color:var(--przyciemniony); }
+  form { background:var(--karta); border-radius:14px; padding:16px; margin-bottom:16px; }
+  label { display:block; font-size:13px; color:var(--przyciemniony); margin:10px 0 4px; }
+  input { width:100%; font-size:22px; padding:10px 12px; border-radius:8px; border:1px solid #333; background:#111; color:var(--tekst); }
+  button { width:100%; margin-top:16px; font-size:18px; font-weight:700; padding:14px; border:0; border-radius:10px; background:var(--akcent); color:#fff; cursor:pointer; }
+  #blad { color:#ff6b6b; font-size:14px; min-height:18px; margin-top:8px; }
+  ul { list-style:none; padding:0; margin:0; }
+  li { background:var(--karta); border-radius:12px; padding:14px 16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  li .data { color:var(--przyciemniony); font-size:13px; }
+  li .km { font-size:24px; font-weight:700; }
+  li .tempo { font-size:24px; font-weight:800; color:var(--akcent); text-align:right; }
+  li .tempo small { font-size:13px; color:var(--przyciemniony); font-weight:500; }
+  li .czas { font-size:13px; color:var(--przyciemniony); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dziennik biegów</h1>
+  <div class="uwaga">Prototyp: dane są zmyślone i znikają po odświeżeniu strony.</div>
+
+  <section class="tydzien" aria-label="Ten tydzień">
+    <div class="etykieta">Ten tydzień (pn–nd)</div>
+    <div class="duza"><span id="suma">0</span> <small>km</small></div>
+    <div class="etykieta" id="liczba"></div>
+  </section>
+
+  <form id="formularz" autocomplete="off">
+    <div class="etykieta">Nowy bieg</div>
+    <label for="data">Data</label>
+    <input id="data" type="date" value="2026-12-11" required>
+    <label for="dystans">Dystans (km)</label>
+    <input id="dystans" type="text" inputmode="decimal" placeholder="np. 5,2" required>
+    <label for="czas">Czas (m:ss albo g:mm:ss)</label>
+    <input id="czas" type="text" inputmode="numeric" placeholder="np. 28:36" required>
+    <div id="blad" role="alert"></div>
+    <button type="submit">Zapisz bieg</button>
+  </form>
+
+  <div class="etykieta" style="margin-bottom:8px">Biegi</div>
+  <ul id="lista"></ul>
+</main>
+
+<script>
+  // Zmyślone dane, tylko w pamięci strony. Dystans w metrach, czas w sekundach: suma jest dokładna.
+  var biegi = [
+    { data: "2026-12-07", metry: 8000, sekundy: 43 * 60 + 20 },
+    { data: "2026-12-09", metry: 10300, sekundy: 58 * 60 + 10 }
+  ];
+
+  function dwie(n) { return n < 10 ? "0" + n : "" + n; }
+
+  function tempo(metry, sekundy) {
+    var s = Math.round(sekundy / (metry / 1000));
+    return Math.floor(s / 60) + ":" + dwie(s % 60);
+  }
+
+  function czasTekst(sekundy) {
+    var h = Math.floor(sekundy / 3600), m = Math.floor((sekundy % 3600) / 60), s = sekundy % 60;
+    return h > 0 ? h + ":" + dwie(m) + ":" + dwie(s) : m + ":" + dwie(s);
+  }
+
+  function km(metry) { return (metry / 1000).toString().replace(".", ","); }
+
+  function poczatekTygodnia(dataTekst) {
+    var p = dataTekst.split("-");
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    var dzien = (d.getUTCDay() + 6) % 7; // poniedziałek = 0
+    d.setUTCDate(d.getUTCDate() - dzien);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function odswiez() {
+    var pokazywany = poczatekTygodnia(document.getElementById("data").value || "2026-12-11");
+    var suma = 0, ile = 0;
+    biegi.forEach(function (b) {
+      if (poczatekTygodnia(b.data) === pokazywany) { suma += b.metry; ile++; }
+    });
+    document.getElementById("suma").textContent = km(suma);
+    document.getElementById("liczba").textContent = "biegów: " + ile;
+
+    var posortowane = biegi.slice().sort(function (a, b) { return a.data < b.data ? 1 : -1; });
+    var lista = document.getElementById("lista");
+    lista.innerHTML = "";
+    posortowane.forEach(function (b) {
+      var li = document.createElement("li");
+      li.innerHTML = '<div><div class="data"></div><div class="km"></div><div class="czas"></div></div>' +
+                     '<div class="tempo"></div>';
+      li.querySelector(".data").textContent = b.data;
+      li.querySelector(".km").textContent = km(b.metry) + " km";
+      li.querySelector(".czas").textContent = czasTekst(b.sekundy);
+      li.querySelector(".tempo").innerHTML = tempo(b.metry, b.sekundy) + ' <small>min/km</small>';
+      lista.appendChild(li);
+    });
+  }
+
+  function wczytajCzas(tekst) {
+    var czesci = tekst.trim().split(":");
+    if (czesci.length < 2 || czesci.length > 3) return null;
+    var liczby = czesci.map(function (c) { return /^\d+$/.test(c) ? parseInt(c, 10) : NaN; });
+    if (liczby.some(isNaN)) return null;
+    var s = czesci.length === 2 ? liczby[0] * 60 + liczby[1] : liczby[0] * 3600 + liczby[1] * 60 + liczby[2];
+    return s > 0 ? s : null;
+  }
+
+  document.getElementById("formularz").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var blad = document.getElementById("blad");
+    var dystans = parseFloat(document.getElementById("dystans").value.replace(",", "."));
+    var sekundy = wczytajCzas(document.getElementById("czas").value);
+    var data = document.getElementById("data").value;
+    if (!data) { blad.textContent = "Wpisz datę."; return; }
+    if (!(dystans > 0)) { blad.textContent = "Wpisz dystans w km, np. 5,2."; return; }
+    if (!sekundy) { blad.textContent = "Wpisz czas jako m:ss, np. 28:36."; return; }
+    blad.textContent = "";
+    biegi.push({ data: data, metry: Math.round(dystans * 1000), sekundy: sekundy });
+    document.getElementById("dystans").value = "";
+    document.getElementById("czas").value = "";
+    odswiez();
+  });
+
+  document.getElementById("data").addEventListener("change", odswiez);
+  odswiez();
+</script>
+</body>
+</html>
