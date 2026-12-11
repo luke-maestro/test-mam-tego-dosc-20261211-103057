@@ -134,3 +134,20 @@ Pytania podważające i odpowiedzi człowieka:
 ## Pierwszy kawałek
 
 - wpis-biegu-z-tempem-i-suma-tygodnia
+
+## Lista końcowa
+
+1. Technologia: zwykła strona (HTML, CSS i JavaScript) bez serwera, bez bazy i bez kont, biegi zapisują się w przeglądarce telefonu; testy w Playwright (Chromium) i Node.js 22.
+2. Uruchomienie lokalne: `npm start`. Sprawdzenie `npm run verify` w kontenerze projektu przeszło (kod 0): 6 testów przeglądarki w dwóch rozdzielczościach i skan historii gita bez wycieków.
+3. Roadmapa ma jeden kawałek: S-01 „Wpis biegu, tempo i suma tygodnia” (pierwszy kawałek, `wpis-biegu-z-tempem-i-suma-tygodnia`). Wdrożenie robi pierwsze „Wdrażamy”.
+4. Scenariusz pierwszej wersji: (1) wpisujesz datę, dystans 5,2 km i czas 28:36 i widzisz bieg na liście z tempem 5:30 min/km; (2) w niedzielę widzisz sumę kilometrów tygodnia: biegi 5,2 km, 8 km i 10,3 km z jednego tygodnia dają 23,5 km.
+5. Rozstrzygnięte przez agenta (rozstrzygnął: agent): zakres i skala PRD; technologia i sposób zapisu biegów; kto otwiera aplikację i podglądy; hosting Cloudflare Workers; ochrona podglądów (D-001 zostaje w rejestrze ograniczeń); brak poleceń wdrożenia na komputerze Factory; testy otwierają stronę wprost z pliku; zachowanie polecenia sprawdzającego w świeżym klonie; jedna pozycja roadmapy; ryzyka i warstwy planu testów.
+6. Czas i koszt kroków: sześć kroków bez rozmowy zajęło ok. 12 minut i kosztowało ok. 3,24 USD (prd 0,32, technologia 0,44, infrastruktura 0,94, szkielet 0,83, roadmapa 0,31, plan testów 0,41).
+7. Repo na GitHubie: https://github.com/luke-maestro/test-mam-tego-dosc-20261211-103057 (publiczne).
+
+Żeby cała roadmapa poszła bez ciebie, przygotuj:
+- konto i klucz Cloudflare (hosting; potrzebne przy pierwszym „Wdrażamy”)
+- klucz dla Maestro do panelu Cloudflare
+- prywatny podgląd na komputerze Factory już działa, więc nie ma nic do przygotowania
+
+Gotowa wiadomość po posiedzeniu dostępów: `zrób S-01`
